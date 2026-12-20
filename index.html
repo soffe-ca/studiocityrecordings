@@ -909,6 +909,54 @@
       text-transform: uppercase;
     }
 
+
+    /* Producers & Engineers Roster Band */
+    .roster-band {
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
+    }
+
+    .roster-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 820px) {
+      .roster-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+      }
+    }
+
+    .roster-copy {
+      max-width: 600px;
+    }
+
+    .roster-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .roster-text {
+      margin: 0.75rem 0 0;
+      font-size: 0.96rem;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .roster-cta {
+      flex-shrink: 0;
+    }
+
     /* Services Strip */
     .services-grid {
       display: grid;
@@ -1047,6 +1095,91 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
+    }
+
+    /* Dedicated Monochrome Roster Modal */
+    .roster-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: rgba(9, 9, 11, 0.86);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      overflow-y: auto;
+    }
+
+    .roster-modal.open {
+      display: flex;
+    }
+
+    .roster-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 580px;
+      max-height: calc(100svh - 2.5rem);
+      overflow-y: auto;
+      background-color: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      margin: auto;
+    }
+
+    .roster-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .roster-modal-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 1.95rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0.35rem 0 0;
+      color: var(--ink);
+    }
+
+    .roster-modal-close {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: transparent;
+      color: var(--ink-soft);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .roster-modal-close:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .roster-modal-close:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .field-optional {
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--ink-subtle);
     }
 
     /* Lightbox */
@@ -1271,7 +1404,7 @@
           </svg>
           <span class="phone-text">07453 306183</span>
         </a>
-        <a href="#enquire" class="btn btn-white nav-enquire">Book Session</a>
+        <a href="#enquire" class="btn btn-white nav-enquire">Enquire</a>
       </div>
     </div>
   </header>
@@ -1446,6 +1579,22 @@
       </div>
     </section>
 
+    <!-- Producers & Engineers Roster -->
+    <section class="roster-band section-border" id="roster" aria-labelledby="rosterHeading">
+      <div class="container reveal">
+        <div class="roster-layout">
+          <div class="roster-copy">
+            <span class="section-eyebrow">PRODUCERS &amp; ENGINEERS</span>
+            <h2 class="roster-title" id="rosterHeading">Want to be on the books?</h2>
+            <p class="roster-text">
+              Studio City Recordings keeps a roster of independent producers and engineers for sessions and projects at Fourways House. Send a brief intro and a link to your work and we will be in touch when the right brief comes up.
+            </p>
+          </div>
+          <button type="button" class="btn btn-ghost roster-cta" id="rosterOpenBtn" aria-haspopup="dialog" aria-controls="rosterModal">Get in touch</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Services over Full-Bleed Studio Setting -->
     <section class="section studio-backdrop-section section-border" id="services">
       <div class="studio-bg-media" aria-hidden="true">
@@ -1571,6 +1720,79 @@
     </div>
   </footer>
 
+  <!-- Producers & Engineers Roster Modal -->
+  <div class="roster-modal" id="rosterModal" role="dialog" aria-modal="true" aria-labelledby="rosterModalTitle" aria-hidden="true">
+    <div class="roster-modal-card">
+      <div class="roster-modal-header">
+        <div>
+          <span class="section-eyebrow" style="margin-bottom: 0;">Producers &amp; Engineers</span>
+          <h2 class="roster-modal-title" id="rosterModalTitle">Join the roster</h2>
+        </div>
+        <button type="button" class="roster-modal-close" id="rosterModalClose" aria-label="Close roster form">&times;</button>
+      </div>
+
+      <!--
+        ROSTER FORM ENDPOINT SETUP:
+        Ready for Netlify Forms (data-netlify="true").
+        To connect Formspree or Web3Forms instead, add action="YOUR_ENDPOINT_URL" method="POST" on the <form> tag below.
+      -->
+      <form id="rosterForm" name="producer-roster" method="POST" data-netlify="true" novalidate>
+        <div class="form-grid form-grid-2">
+          <div class="field" id="fieldRosterName">
+            <label for="rosterName">Name</label>
+            <input type="text" id="rosterName" name="name" placeholder="Your name" autocomplete="name" required />
+            <span class="field-error">Please enter your name.</span>
+          </div>
+
+          <div class="field" id="fieldRosterEmail">
+            <label for="rosterEmail">Email</label>
+            <input type="email" id="rosterEmail" name="email" placeholder="Your email address" autocomplete="email" required />
+            <span class="field-error">Please enter a valid email address.</span>
+          </div>
+        </div>
+
+        <div class="field" id="fieldRosterRole">
+          <label for="rosterRole">Role / Specialism</label>
+          <input type="text" id="rosterRole" name="role" placeholder="e.g. Producer, Recording Engineer, Mixing, Mastering" required />
+          <span class="field-error">Please enter your role or specialism.</span>
+        </div>
+
+        <div class="field" id="fieldRosterLink">
+          <label for="rosterLink">Portfolio / Credits link <span class="field-optional">(optional)</span></label>
+          <input type="url" id="rosterLink" name="portfolio" placeholder="https://..." />
+          <span class="field-error">Please enter a valid URL starting with http:// or https://.</span>
+        </div>
+
+        <div class="field" id="fieldRosterAbout">
+          <label for="rosterAbout">About you &amp; availability</label>
+          <textarea id="rosterAbout" name="about" placeholder="Brief intro, genres or projects you work on, and your usual availability or day rate." required></textarea>
+          <span class="field-error">Please share a brief intro and your availability.</span>
+        </div>
+
+        <button type="submit" class="btn btn-white submit-btn">Send Application</button>
+        <p class="form-footnote">
+          We'll be in touch as soon as possible.
+        </p>
+      </form>
+
+      <div class="form-success" id="rosterSuccess" role="status" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h3>Details received</h3>
+        <p id="rosterSuccessText">
+          Thanks for getting in touch. We'll be in touch as soon as possible.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center;">
+          <button type="button" class="btn btn-white" id="rosterDoneBtn">Close</button>
+          <button type="button" class="btn btn-ghost" id="rosterResetBtn">Send Another</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded studio photograph">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photograph">&times;</button>
@@ -1631,6 +1853,123 @@
           syncServices();
         });
       });
+
+      // Dedicated Producers & Engineers Roster Modal
+      const rosterModal = document.getElementById("rosterModal");
+      const rosterOpenBtn = document.getElementById("rosterOpenBtn");
+      const rosterModalClose = document.getElementById("rosterModalClose");
+      const rosterDoneBtn = document.getElementById("rosterDoneBtn");
+      const rosterResetBtn = document.getElementById("rosterResetBtn");
+      const rosterForm = document.getElementById("rosterForm");
+      const rosterSuccess = document.getElementById("rosterSuccess");
+      const rosterSuccessText = document.getElementById("rosterSuccessText");
+      let lastRosterTrigger = null;
+
+      const openRosterModal = () => {
+        if (!rosterModal) return;
+        lastRosterTrigger = document.activeElement;
+        rosterModal.classList.add("open");
+        rosterModal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const firstInput = document.getElementById("rosterName");
+        if (firstInput) {
+          window.setTimeout(() => firstInput.focus({ preventScroll: true }), 80);
+        }
+      };
+
+      const closeRosterModal = () => {
+        if (!rosterModal) return;
+        rosterModal.classList.remove("open");
+        rosterModal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastRosterTrigger && typeof lastRosterTrigger.focus === "function") {
+          lastRosterTrigger.focus({ preventScroll: true });
+        }
+      };
+
+      if (rosterOpenBtn) {
+        rosterOpenBtn.addEventListener("click", openRosterModal);
+      }
+      if (rosterModalClose) {
+        rosterModalClose.addEventListener("click", closeRosterModal);
+      }
+      if (rosterDoneBtn) {
+        rosterDoneBtn.addEventListener("click", closeRosterModal);
+      }
+      if (rosterModal) {
+        rosterModal.addEventListener("click", (e) => {
+          if (e.target === rosterModal) closeRosterModal();
+        });
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && rosterModal && rosterModal.classList.contains("open")) {
+          closeRosterModal();
+        }
+      });
+
+      if (rosterForm) {
+        const setRosterInvalid = (id, invalid) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.toggle("invalid", invalid);
+        };
+
+        rosterForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const nameVal = document.getElementById("rosterName").value.trim();
+          const emailVal = document.getElementById("rosterEmail").value.trim();
+          const roleVal = document.getElementById("rosterRole").value.trim();
+          const linkVal = document.getElementById("rosterLink").value.trim();
+          const aboutVal = document.getElementById("rosterAbout").value.trim();
+
+          const nameBad = nameVal.length < 2;
+          const emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+          const roleBad = roleVal.length < 2;
+          const linkBad = linkVal.length > 0 && !/^https?:\/\//i.test(linkVal);
+          const aboutBad = aboutVal.length < 10;
+
+          setRosterInvalid("fieldRosterName", nameBad);
+          setRosterInvalid("fieldRosterEmail", emailBad);
+          setRosterInvalid("fieldRosterRole", roleBad);
+          setRosterInvalid("fieldRosterLink", linkBad);
+          setRosterInvalid("fieldRosterAbout", aboutBad);
+
+          if (nameBad || emailBad || roleBad || linkBad || aboutBad) return;
+
+          rosterSuccessText.textContent =
+            "Thanks, " +
+            nameVal +
+            ". Your details (" +
+            roleVal +
+            ") have been noted. We'll be in touch as soon as possible.";
+
+          rosterForm.style.display = "none";
+          rosterSuccess.classList.add("visible");
+        });
+
+        [
+          ["rosterName", "fieldRosterName"],
+          ["rosterEmail", "fieldRosterEmail"],
+          ["rosterRole", "fieldRosterRole"],
+          ["rosterLink", "fieldRosterLink"],
+          ["rosterAbout", "fieldRosterAbout"],
+        ].forEach(([inputId, fieldId]) => {
+          const inp = document.getElementById(inputId);
+          if (inp) {
+            inp.addEventListener("input", () => setRosterInvalid(fieldId, false));
+          }
+        });
+      }
+
+      if (rosterResetBtn && rosterForm && rosterSuccess) {
+        rosterResetBtn.addEventListener("click", () => {
+          rosterForm.reset();
+          rosterForm.style.display = "block";
+          rosterSuccess.classList.remove("visible");
+          const firstInput = document.getElementById("rosterName");
+          if (firstInput) firstInput.focus({ preventScroll: true });
+        });
+      }
 
       // Lightbox
       const lightbox = document.getElementById("lightbox");
